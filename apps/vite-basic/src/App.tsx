@@ -1,22 +1,19 @@
 import { Map } from "@tileflow/react";
 import { useCallback, useMemo } from "react";
-import type { Map as MapLibreMap } from "maplibre-gl";
+import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 
 const madridCenter: [number, number] = [-3.7038, 40.4168];
 const madridZoom = 15;
 
-const madridAnnotations = [
-  {
-    ariaLabel: "Madrid",
-    coordinate: madridCenter,
-    id: "madrid",
-    kind: "marker",
-  },
-] as const;
-
 export default function App() {
   const initialView = useMemo(readInitialViewFromUrl, []);
   const handleMapLoad = useCallback((map: MapLibreMap) => {
+    const markerElement = document.createElement("span");
+    markerElement.className = "tileflow-marker";
+    markerElement.setAttribute("aria-label", "Madrid");
+    markerElement.setAttribute("role", "img");
+    new Marker({ element: markerElement }).setLngLat(madridCenter).addTo(map);
+
     const updateUrl = () => {
       writeViewToUrl({
         center: map.getCenter().toArray() as [number, number],
@@ -32,11 +29,9 @@ export default function App() {
     <main className="demoShell">
       <section className="mapPanel" aria-label="Madrid map preview">
         <Map
-          annotations={madridAnnotations}
           center={initialView.center}
           height="100%"
           onLoad={handleMapLoad}
-          renderMarker={() => <span className="tileflow-marker" />}
           source={{ map: "madrid" }}
           zoom={initialView.zoom}
         />
