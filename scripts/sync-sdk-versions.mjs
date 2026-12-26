@@ -13,11 +13,12 @@ export const publicPackageNames = new Set(
     '@tileflow/core',
     '@tileflow/dev',
     '@tileflow/dom',
+    '@tileflow/elevation',
     '@tileflow/geoip',
-    '@tileflow/interactions',
     '@tileflow/maps',
     '@tileflow/next',
     '@tileflow/react',
+    '@tileflow/routing',
     '@tileflow/search',
     '@tileflow/static',
     '@tileflow/svelte',
@@ -36,8 +37,12 @@ const dependencySections = [
   'peerDependencies',
 ];
 const publishedDependencySections = ['dependencies', 'optionalDependencies', 'peerDependencies'];
-const numericAlphaPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-alpha\.(0|[1-9]\d*)$/u;
-const automaticAlphaRangePattern = /^>=(0\.1\.0-alpha\.(?:0|[1-9]\d*)) <0\.1\.0-beta\.0$/u;
+const releaseTag = 'latest';
+// The only versions SDK Publish produces: numeric alphas and stable versions from 1.0.0.
+const sdkVersionPattern =
+  /^(?:(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)-alpha\.(?:0|[1-9]\d*)|[1-9]\d*\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/u;
+const alphaRangePattern = /^>=(0\.1\.0-alpha\.(?:0|[1-9]\d*)) <0\.1\.0-beta\.0$/u;
+const stableRangePattern = /^\^([1-9]\d*\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/u;
 const canonicalSemverPattern =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/u;
 const commitPattern = /^[0-9a-f]{40}$/u;
@@ -48,20 +53,14 @@ function isTileflowPackageName(name) {
   return name === 'tileflow' || name.startsWith('@tileflow/');
 }
 
-export function parseNumericAlpha(version, label = 'version') {
+export function assertSdkVersion(version, label = 'version') {
   assert.equal(typeof version, 'string', `${label} must be a string.`);
-  const match = version.match(numericAlphaPattern);
-  assert.ok(match, `${label} must be an exact numeric alpha version, received ${version}.`);
-  return match.slice(1).map(Number);
-}
-
-export function compareNumericAlpha(left, right) {
-  const leftParts = parseNumericAlpha(left, 'Left version');
-  const rightParts = parseNumericAlpha(right, 'Right version');
-  for (let index = 0; index < leftParts.length; index += 1) {
-    if (leftParts[index] !== rightParts[index]) return leftParts[index] - rightParts[index];
-  }
-  return 0;
+  assert.match(
+    version,
+    sdkVersionPattern,
+    `${label} must be an exact stable or numeric alpha version, received ${version}.`,
+  );
+  return version;
 }
 
 function parseCanonicalSemver(version) {
@@ -114,13 +113,26 @@ function requireRegistryVersion(metadata, name, version) {
 }
 
 function parsePublishedDependency(version, label) {
-  if (numericAlphaPattern.test(version)) return {kind: 'exact', version};
-  const match = version.match(automaticAlphaRangePattern);
+  if (sdkVersionPattern.test(version)) return {kind: 'exact', version};
+  const alphaFloor = version.match(alphaRangePattern)?.[1];
+  if (alphaFloor) return {ceiling: '0.1.0-beta.0', floor: alphaFloor, kind: 'alpha-range'};
+  const stableFloor = version.match(stableRangePattern)?.[1];
   assert.ok(
-    match,
-    `${label} must be an exact numeric alpha or the canonical alpha compatibility range.`,
+    stableFloor,
+    `${label} must be an exact SDK version or a canonical SDK compatibility range.`,
   );
-  return {floor: match[1], kind: 'range'};
+  const ceiling = `${parseCanonicalSemver(stableFloor).major + 1}.0.0`;
+  return {ceiling, floor: stableFloor, kind: 'stable-range'};
+}
+
+function satisfiesRange(version, {ceiling, floor, kind}) {
+  const parsed = parseCanonicalSemver(version);
+  if (!parsed) return false;
+  // Like npm, a stable range never selects a prerelease.
+  if (kind === 'stable-range' && parsed.prerelease.length > 0) return false;
+  return (
+    compareCanonicalSemver(version, floor) >= 0 && compareCanonicalSemver(version, ceiling) < 0
+  );
 }
 
 async function resolvePublishedDependency({name, range, getPackageMetadata, label}) {
@@ -128,21 +140,19 @@ async function resolvePublishedDependency({name, range, getPackageMetadata, labe
   if (parsed.kind === 'exact') return parsed.version;
 
   const metadata = await getPackageMetadata(name);
-  const tagged = metadata?.['dist-tags']?.alpha;
-  parseNumericAlpha(tagged, `${name} npm alpha dist-tag`);
+  const tagged = metadata?.['dist-tags']?.[releaseTag];
+  assertSdkVersion(tagged, `${name} npm ${releaseTag} dist-tag`);
   requireRegistryVersion(metadata, name, tagged);
   assert.ok(
-    compareNumericAlpha(tagged, parsed.floor) >= 0,
-    `${name} alpha ${tagged} is below the dependency floor ${parsed.floor}.`,
+    satisfiesRange(tagged, parsed),
+    `${name} ${releaseTag} ${tagged} does not satisfy the dependency range ${range}.`,
   );
-  const competitors = Object.keys(metadata.versions)
-    .filter((version) => version !== tagged && parseCanonicalSemver(version))
-    .filter(
-      (version) =>
-        compareCanonicalSemver(version, parsed.floor) >= 0 &&
-        compareCanonicalSemver(version, '0.1.0-beta.0') < 0 &&
-        compareCanonicalSemver(version, tagged) >= 0,
-    );
+  const competitors = Object.keys(metadata.versions).filter(
+    (version) =>
+      version !== tagged &&
+      satisfiesRange(version, parsed) &&
+      compareCanonicalSemver(version, tagged) >= 0,
+  );
   assert.deepEqual(
     competitors,
     [],
@@ -166,7 +176,7 @@ function readSdkPins(manifest, path) {
     for (const [name, version] of Object.entries(manifest[section] ?? {})) {
       if (!isTileflowPackageName(name)) continue;
       assert.ok(publicPackageNames.has(name), `${path} contains unknown Tileflow package ${name}.`);
-      parseNumericAlpha(version, `${path} ${section}.${name}`);
+      assertSdkVersion(version, `${path} ${section}.${name}`);
       pins.push({name, path, section, version});
     }
   }
@@ -185,7 +195,7 @@ function collectDirectVersions(manifests) {
   return new Map(
     [...versions]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([name, pins]) => [name, [...pins].sort(compareNumericAlpha).at(-1)]),
+      .map(([name, pins]) => [name, [...pins].sort(compareCanonicalSemver).at(-1)]),
   );
 }
 
@@ -193,12 +203,12 @@ async function resolveTargets(currentVersions, getPackageMetadata) {
   const targets = new Map();
   for (const [name, current] of currentVersions) {
     const metadata = await getPackageMetadata(name);
-    const target = metadata?.['dist-tags']?.alpha;
-    parseNumericAlpha(target, `${name} npm alpha dist-tag`);
+    const target = metadata?.['dist-tags']?.[releaseTag];
+    assertSdkVersion(target, `${name} npm ${releaseTag} dist-tag`);
     requireRegistryVersion(metadata, name, target);
     assert.ok(
-      compareNumericAlpha(target, current) >= 0,
-      `${name} alpha tag may not roll back ${current}.`,
+      compareCanonicalSemver(target, current) >= 0,
+      `${name} ${releaseTag} tag may not roll back ${current}.`,
     );
     targets.set(name, target);
   }
@@ -235,7 +245,7 @@ async function resolveRequiredVersions(targets, getPackageMetadata) {
     }
   }
   return [...required.values()].sort(
-    (a, b) => a.name.localeCompare(b.name) || compareNumericAlpha(a.version, b.version),
+    (a, b) => a.name.localeCompare(b.name) || compareCanonicalSemver(a.version, b.version),
   );
 }
 

@@ -5,12 +5,11 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {
   applySyncPlan,
+  assertSdkVersion,
   compareCanonicalSemver,
-  compareNumericAlpha,
   createRegistryClient,
   createSyncPlan,
   mergeSyncPullRequest,
-  parseNumericAlpha,
   renderWorkspacePolicy,
   summarizePlan,
 } from './sync-sdk-versions.mjs';
@@ -29,8 +28,9 @@ function packageVersion(name, version, dependencies = {}) {
   return {name, version, dependencies};
 }
 
-function metadata(name, alpha, versions) {
-  return {name, 'dist-tags': {alpha}, versions};
+// The retired `alpha` tag stays behind: nothing may read it.
+function metadata(name, latest, versions) {
+  return {name, 'dist-tags': {alpha: '0.1.0-alpha.1', latest}, versions};
 }
 
 function registry(overrides = {}) {
@@ -118,17 +118,27 @@ async function createFixture() {
   return root;
 }
 
-test('accepts only exact numeric alphas and compares canonical prereleases', () => {
-  assert.deepEqual(parseNumericAlpha(alpha16), [0, 1, 0, 16]);
-  assert.ok(compareNumericAlpha(alpha8, alpha16) < 0);
+test('accepts only the exact versions SDK Publish produces', () => {
+  for (const version of [alpha16, '1.0.0', '1.12.3', '2.0.0']) {
+    assert.equal(assertSdkVersion(version), version);
+  }
+  for (const invalid of [
+    '^0.1.0-alpha.16',
+    '^1.0.0',
+    '0.1.0',
+    '0.1.0-beta.1',
+    '01.1.0-alpha.1',
+    '1.0.0-rc.1',
+  ]) {
+    assert.throws(() => assertSdkVersion(invalid), /exact stable or numeric alpha/u);
+  }
+  assert.ok(compareCanonicalSemver(alpha8, alpha16) < 0);
   assert.ok(compareCanonicalSemver('0.1.0-alpha.17.1', alpha17) > 0);
   assert.ok(compareCanonicalSemver('0.1.0-beta', alpha17) > 0);
-  for (const invalid of ['^0.1.0-alpha.16', '0.1.0', '0.1.0-beta.1', '01.1.0-alpha.1']) {
-    assert.throws(() => parseNumericAlpha(invalid), /exact numeric alpha/u);
-  }
+  assert.ok(compareCanonicalSemver('1.0.0', alpha17) > 0);
 });
 
-test('updates every demo to the public alpha and resolves the transitive SDK graph', async () => {
+test('updates every demo to the public version and resolves the transitive SDK graph', async () => {
   const root = await createFixture();
   try {
     const plan = await createSyncPlan({repositoryRoot: root, getPackageMetadata: registry()});
@@ -232,6 +242,44 @@ test('fails closed on a registry rollback or a competing range version', async (
         }),
       }),
       /untagged version/u,
+    );
+  } finally {
+    await rm(root, {force: true, recursive: true});
+  }
+});
+
+test('moves demos from alphas to stable versions and resolves their stable core range', async () => {
+  const root = await createFixture();
+  const stable = (coreLatest, ...others) =>
+    registry({
+      '@tileflow/core': metadata(
+        '@tileflow/core',
+        coreLatest,
+        Object.fromEntries(
+          [alpha16, coreLatest, ...others].map((version) => [
+            version,
+            packageVersion('@tileflow/core', version),
+          ]),
+        ),
+      ),
+      '@tileflow/react': metadata('@tileflow/react', '1.0.0', {
+        '1.0.0': packageVersion('@tileflow/react', '1.0.0', {'@tileflow/core': '^1.0.0'}),
+      }),
+    });
+  try {
+    const plan = await createSyncPlan({
+      repositoryRoot: root,
+      getPackageMetadata: stable('1.1.0', '1.0.0', '2.0.0-rc.1'),
+    });
+    assert.equal(plan.targetVersions.get('@tileflow/react'), '1.0.0');
+    assert.equal(plan.targetVersions.get('@tileflow/core'), '1.1.0');
+    await assert.rejects(
+      createSyncPlan({repositoryRoot: root, getPackageMetadata: stable('1.0.0', '1.0.1')}),
+      /untagged version/u,
+    );
+    await assert.rejects(
+      createSyncPlan({repositoryRoot: root, getPackageMetadata: stable('2.0.0')}),
+      /does not satisfy the dependency range/u,
     );
   } finally {
     await rm(root, {force: true, recursive: true});
