@@ -24,14 +24,14 @@ importers:
         specifier: 11.2.0
         version: 11.2.0
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       '@tileflow/dom':
-        specifier: 0.1.0-alpha.11
-        version: 0.1.0-alpha.11(maplibre-gl@6.16.0)
+        specifier: 0.1.0-alpha.14
+        version: 0.1.0-alpha.14(maplibre-gl@6.16.0)
       '@tileflow/maps':
-        specifier: 0.1.0-alpha.34
-        version: 0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)
+        specifier: 0.1.0-alpha.37
+        version: 0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)
       maplibre-gl:
         specifier: 6.16.0
         version: 6.16.0
@@ -40,11 +40,11 @@ importers:
         version: 4.0.1
     devDependencies:
       '@tileflow/vite':
-        specifier: 0.1.0-alpha.36
-        version: 0.1.0-alpha.36(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
+        specifier: 0.1.0-alpha.41
+        version: 0.1.0-alpha.41(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
       tileflow:
-        specifier: 0.1.0-alpha.38
-        version: 0.1.0-alpha.38(@types/node@25.9.3)
+        specifier: 0.1.0-alpha.43
+        version: 0.1.0-alpha.43(@types/node@25.9.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -58,14 +58,14 @@ importers:
         specifier: 3.0.0
         version: 3.0.0
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       '@tileflow/dom':
-        specifier: 0.1.0-alpha.11
-        version: 0.1.0-alpha.11(maplibre-gl@6.16.0)
+        specifier: 0.1.0-alpha.14
+        version: 0.1.0-alpha.14(maplibre-gl@6.16.0)
       '@tileflow/maps':
-        specifier: 0.1.0-alpha.34
-        version: 0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)
+        specifier: 0.1.0-alpha.37
+        version: 0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)
       maplibre-gl:
         specifier: 6.16.0
         version: 6.16.0
@@ -77,8 +77,8 @@ importers:
         version: 0.180.0
     devDependencies:
       '@tileflow/vite':
-        specifier: 0.1.0-alpha.36
-        version: 0.1.0-alpha.36(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
+        specifier: 0.1.0-alpha.41
+        version: 0.1.0-alpha.41(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
       '@types/geojson':
         specifier: 7946.0.16
         version: 7946.0.16
@@ -86,8 +86,8 @@ importers:
         specifier: 0.180.0
         version: 0.180.0
       tileflow:
-        specifier: 0.1.0-alpha.38
-        version: 0.1.0-alpha.38(@types/node@25.9.3)
+        specifier: 0.1.0-alpha.43
+        version: 0.1.0-alpha.43(@types/node@25.9.3)
       typescript:
         specifier: 5.9.3
         version: 5.9.3
@@ -98,14 +98,14 @@ importers:
   30-day-map-challenge-2026/day-20-paris-on-film:
     dependencies:
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       '@tileflow/dom':
-        specifier: 0.1.0-alpha.11
-        version: 0.1.0-alpha.11(maplibre-gl@6.16.0)
+        specifier: 0.1.0-alpha.14
+        version: 0.1.0-alpha.14(maplibre-gl@6.16.0)
       '@tileflow/maps':
-        specifier: 0.1.0-alpha.34
-        version: 0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)
+        specifier: 0.1.0-alpha.37
+        version: 0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)
       maplibre-gl:
         specifier: 6.16.0
         version: 6.16.0
@@ -114,8 +114,8 @@ importers:
         specifier: 3.0.0
         version: 3.0.0
       '@tileflow/vite':
-        specifier: 0.1.0-alpha.36
-        version: 0.1.0-alpha.36(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
+        specifier: 0.1.0-alpha.41
+        version: 0.1.0-alpha.41(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
       earcut:
         specifier: 3.2.4
         version: 3.2.4
@@ -123,8 +123,8 @@ importers:
         specifier: 5.1.2
         version: 5.1.2
       tileflow:
-        specifier: 0.1.0-alpha.38
-        version: 0.1.0-alpha.38(@types/node@25.9.3)
+        specifier: 0.1.0-alpha.43
+        version: 0.1.0-alpha.43(@types/node@25.9.3)
       vite:
         specifier: 8.0.16
         version: 8.0.16(@types/node@25.9.3)(jiti@2.7.0)
@@ -132,8 +132,8 @@ importers:
   30-day-map-challenge-2026/day-23-drinking-water-atlas:
     dependencies:
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       d3-geo:
         specifier: 3.1.1
         version: 3.1.1
@@ -157,14 +157,14 @@ importers:
   30-day-map-challenge-2026/day-24-helsinki-live:
     dependencies:
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       '@tileflow/dom':
-        specifier: 0.1.0-alpha.11
-        version: 0.1.0-alpha.11(maplibre-gl@6.16.0)
+        specifier: 0.1.0-alpha.14
+        version: 0.1.0-alpha.14(maplibre-gl@6.16.0)
       '@tileflow/maps':
-        specifier: 0.1.0-alpha.34
-        version: 0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)
+        specifier: 0.1.0-alpha.37
+        version: 0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)
       gtfs-realtime-bindings:
         specifier: 3.0.0
         version: 3.0.0
@@ -179,11 +179,11 @@ importers:
         version: 0.180.0
     devDependencies:
       '@tileflow/vite':
-        specifier: 0.1.0-alpha.36
-        version: 0.1.0-alpha.36(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
+        specifier: 0.1.0-alpha.41
+        version: 0.1.0-alpha.41(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
       tileflow:
-        specifier: 0.1.0-alpha.38
-        version: 0.1.0-alpha.38(@types/node@25.9.3)
+        specifier: 0.1.0-alpha.43
+        version: 0.1.0-alpha.43(@types/node@25.9.3)
       vite:
         specifier: 8.0.16
         version: 8.0.16(@types/node@25.9.3)(jiti@2.7.0)
@@ -197,24 +197,24 @@ importers:
   30-day-map-challenge-2026/day-25-type-atlas:
     dependencies:
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       '@tileflow/dom':
-        specifier: 0.1.0-alpha.11
-        version: 0.1.0-alpha.11(maplibre-gl@6.16.0)
+        specifier: 0.1.0-alpha.14
+        version: 0.1.0-alpha.14(maplibre-gl@6.16.0)
       '@tileflow/maps':
-        specifier: 0.1.0-alpha.34
-        version: 0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)
+        specifier: 0.1.0-alpha.37
+        version: 0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)
       maplibre-gl:
         specifier: 6.16.0
         version: 6.16.0
     devDependencies:
       '@tileflow/vite':
-        specifier: 0.1.0-alpha.36
-        version: 0.1.0-alpha.36(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
+        specifier: 0.1.0-alpha.41
+        version: 0.1.0-alpha.41(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
       tileflow:
-        specifier: 0.1.0-alpha.38
-        version: 0.1.0-alpha.38(@types/node@25.9.3)
+        specifier: 0.1.0-alpha.43
+        version: 0.1.0-alpha.43(@types/node@25.9.3)
       vite:
         specifier: 8.0.16
         version: 8.0.16(@types/node@25.9.3)(jiti@2.7.0)
@@ -222,17 +222,17 @@ importers:
   apps/next-basic:
     dependencies:
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       '@tileflow/maps':
-        specifier: 0.1.0-alpha.34
-        version: 0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)
+        specifier: 0.1.0-alpha.37
+        version: 0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)
       '@tileflow/next':
-        specifier: 0.1.0-alpha.35
-        version: 0.1.0-alpha.35(@types/node@25.9.3)(next@16.4.6(@types/node@25.9.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))
+        specifier: 0.1.0-alpha.40
+        version: 0.1.0-alpha.40(@types/node@25.9.3)(next@16.4.6(@types/node@25.9.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))
       '@tileflow/react':
-        specifier: 0.1.0-alpha.50
-        version: 0.1.0-alpha.50(maplibre-gl@6.16.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 0.1.0-alpha.53
+        version: 0.1.0-alpha.53(maplibre-gl@6.16.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       maplibre-gl:
         specifier: 6.16.0
         version: 6.16.0
@@ -256,8 +256,8 @@ importers:
         specifier: ^19.2.3
         version: 19.2.3(@types/react@19.2.17)
       tileflow:
-        specifier: 0.1.0-alpha.38
-        version: 0.1.0-alpha.38(@types/node@25.9.3)
+        specifier: 0.1.0-alpha.43
+        version: 0.1.0-alpha.43(@types/node@25.9.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -268,8 +268,8 @@ importers:
         specifier: 2.0.4
         version: 2.0.4
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       maplibre-gl:
         specifier: 6.16.0
         version: 6.16.0
@@ -287,17 +287,17 @@ importers:
   apps/vite-basic:
     dependencies:
       '@tileflow/core':
-        specifier: 0.1.0-alpha.65
-        version: 0.1.0-alpha.65
+        specifier: 0.1.0-alpha.69
+        version: 0.1.0-alpha.69
       '@tileflow/maps':
-        specifier: 0.1.0-alpha.34
-        version: 0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)
+        specifier: 0.1.0-alpha.37
+        version: 0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)
       '@tileflow/react':
-        specifier: 0.1.0-alpha.50
-        version: 0.1.0-alpha.50(maplibre-gl@6.16.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 0.1.0-alpha.53
+        version: 0.1.0-alpha.53(maplibre-gl@6.16.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@tileflow/vite':
-        specifier: 0.1.0-alpha.36
-        version: 0.1.0-alpha.36(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
+        specifier: 0.1.0-alpha.41
+        version: 0.1.0-alpha.41(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
       maplibre-gl:
         specifier: 6.16.0
         version: 6.16.0
@@ -321,8 +321,8 @@ importers:
         specifier: ^6.0.2
         version: 6.0.2(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))
       tileflow:
-        specifier: 0.1.0-alpha.38
-        version: 0.1.0-alpha.38(@types/node@25.9.3)
+        specifier: 0.1.0-alpha.43
+        version: 0.1.0-alpha.43(@types/node@25.9.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -754,8 +754,8 @@ packages:
   '@swc/helpers@0.5.23':
     resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
 
-  '@tileflow/capture@0.1.0-alpha.51':
-    resolution: {integrity: sha512-/uPb3zpTWe/ZB5773eSOxKMTV/sNIlWkK//RPJ5/7+nwsiV6QUnghnUWqCL61H1wV876kYRPQdodJshzxd4ouA==}
+  '@tileflow/capture@0.1.0-alpha.56':
+    resolution: {integrity: sha512-7YzdoT7kcfXpMyJ5IPb7geHyH2njjrSHKg3KlgJ3d1Z7ve+498hSsmU7h62k7GOA/ftkira19NMyrvcQwxmODw==}
     engines: {node: '>=22'}
 
   '@tileflow/coordinates-runtime@0.1.0-alpha.9':
@@ -765,38 +765,38 @@ packages:
   '@tileflow/coordinates@0.1.0-alpha.6':
     resolution: {integrity: sha512-eJsNqqvbWVJrBoakYi4uzMckswq7OmOefCKHypb91qgXURl4YSaNEnRpyKTU3oRY4asuSVAe+yEqaE1S7o+6mA==}
 
-  '@tileflow/core@0.1.0-alpha.65':
-    resolution: {integrity: sha512-ypLqPxbyIxIurqPpgCA3y4bojllD420C+ctnIr/pUqlYckNbIL2ixDMrM/GeI7uJRPuhbJgeHkSTuQTSCnKx3A==}
+  '@tileflow/core@0.1.0-alpha.69':
+    resolution: {integrity: sha512-MCrynueOddfs1lbAM64gFTrIVqyvEUykjAjN5ZhSnFq38ahVq7Uiejg/CBCDyyEi+Dlia4t799EBD4pXPV+HWQ==}
 
-  '@tileflow/dev@0.1.0-alpha.57':
-    resolution: {integrity: sha512-Bzi+W00LmDa2t9NcfM3GxPt+Ys/rr+7NFvNhtL6tLSeEKjiB9eB8e9JkEKxwvy+e90Ho3UCCvEUoTOvgf7zjXg==}
+  '@tileflow/dev@0.1.0-alpha.62':
+    resolution: {integrity: sha512-Kxl3Mq0Oz5waX0Jy2Xt9klRLjOOtXJ6oP2RdXte8Ql8TTWDvnuKoA+ui3NUqQER+DxiO2uyPNswAjzB9dXprcA==}
     engines: {node: '>=22'}
 
-  '@tileflow/dom@0.1.0-alpha.11':
-    resolution: {integrity: sha512-MJQHWaVdyvnKo19Wh9TmJ7sTfTgpDyeSr6Zr4sOdbsFPVY8OupQz/+42Cb4jzMDkPwAoE6R1OazIMwLKoh2fUA==}
+  '@tileflow/dom@0.1.0-alpha.14':
+    resolution: {integrity: sha512-xkL3JvrUqsoeLb7mw5lJxeJrUNIVZnKRa+uyB08ggXLZgQiUVBgwX4bzCgbyFvfMzPe05rA3GvKi8J5Pc4xBZA==}
     peerDependencies:
       maplibre-gl: 6.16.0
 
-  '@tileflow/maps@0.1.0-alpha.34':
-    resolution: {integrity: sha512-V8U1oPQeHvrzz5bW8fJXT3cfP7AX4vP8VnKWYuA0XYWXYwoizKjSUOOmQ9aml3N3xXlZnxmMbmRKcc120oCTNA==}
+  '@tileflow/maps@0.1.0-alpha.37':
+    resolution: {integrity: sha512-1UjfS5F3OvqvcMONg6Hx7J7g3LV3zk01oZV1itBiI/9ueNmMgZVuKcHWlEQBU1ukUAvLwD+XPZsn7+WPuol+sw==}
     peerDependencies:
-      '@tileflow/core': '>=0.1.0-alpha.64 <0.1.0-beta.0'
+      '@tileflow/core': '>=0.1.0-alpha.68 <0.1.0-beta.0'
 
-  '@tileflow/next@0.1.0-alpha.35':
-    resolution: {integrity: sha512-Mx6LCYXezqYH04A+upV0OoZx2vJws2Quqwt709scJSvxfWQWk5CxaklZkV8qAy34+EksoTAt08fETyGnmF0u4w==}
+  '@tileflow/next@0.1.0-alpha.40':
+    resolution: {integrity: sha512-/xbHSzpjlGIah/QNSCbdyUVJC1IKpyMgiG9MACGxLbRrgxLfjdwXcpy6EHBcZwwhyonZUZ69QtX02hIFeyO1Hw==}
     engines: {node: '>=22'}
     peerDependencies:
       next: '>=14 <17'
 
-  '@tileflow/react@0.1.0-alpha.50':
-    resolution: {integrity: sha512-VQByvZHFD2zJrioNQ4hmDwTkkrGYSmcHigBwIaDHRBmC3BC1DG3xFHNBwCVHEbKEB/XDs0WUSr3uy9XRTyddxg==}
+  '@tileflow/react@0.1.0-alpha.53':
+    resolution: {integrity: sha512-pGkACIhBrXaWX7biD8K3nJPPW83ebc967La2q5oUNYrY/GBglHW4rScrtlKcij/aH1xPlMinrUo9RQYBqKpf3g==}
     peerDependencies:
       maplibre-gl: 6.16.0
       react: '>=18 <20'
       react-dom: '>=18 <20'
 
-  '@tileflow/vite@0.1.0-alpha.36':
-    resolution: {integrity: sha512-CK1WdMNxHmqbf31rPxb+k9GAu2njfsIs4iulW5FmbxuZq8aWNFqpQ6aqDEaW+FjQgFnDGQbfYJTEzqvG3inuBw==}
+  '@tileflow/vite@0.1.0-alpha.41':
+    resolution: {integrity: sha512-s7syxtt6mfKgNdKhvjkp0QnVCwt/Skva8OTFC0cAp1tHpzARq2ksOz1dtjrfJeQwh+YmPZS/XYgShEOxJt8Piw==}
     engines: {node: '>=22'}
     peerDependencies:
       vite: '>=5 <9'
@@ -1495,8 +1495,8 @@ packages:
   three@0.187.0:
     resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
 
-  tileflow@0.1.0-alpha.38:
-    resolution: {integrity: sha512-du1uCg0IDmrtRzgkX/gTazk2mBzY1khMNg6os6n4i//dncRk9gvKPeCAe6shXmeHAG4TPhMNWWRbsuNKSYd7Ow==}
+  tileflow@0.1.0-alpha.43:
+    resolution: {integrity: sha512-CADaCanSKGVHssdqI6O2XsHXLwsNBmUI/oRHZWxGRm5R+ffJsazzgtZ7rNKb2QoYJi2nOBGlmCoQHW079EG++Q==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1976,10 +1976,10 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  '@tileflow/capture@0.1.0-alpha.51(@types/node@25.9.3)':
+  '@tileflow/capture@0.1.0-alpha.56(@types/node@25.9.3)':
     dependencies:
-      '@tileflow/core': 0.1.0-alpha.65
-      '@tileflow/dev': 0.1.0-alpha.57(@types/node@25.9.3)
+      '@tileflow/core': 0.1.0-alpha.69
+      '@tileflow/dev': 0.1.0-alpha.62(@types/node@25.9.3)
       maplibre-gl: 6.16.0
       pixelmatch: 7.2.0
       playwright: 1.65.2
@@ -1996,16 +1996,16 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@tileflow/core@0.1.0-alpha.65':
+  '@tileflow/core@0.1.0-alpha.69':
     dependencies:
       '@maplibre/maplibre-gl-style-spec': 24.8.5
       zod: 4.6.7
 
-  '@tileflow/dev@0.1.0-alpha.57(@types/node@25.9.3)':
+  '@tileflow/dev@0.1.0-alpha.62(@types/node@25.9.3)':
     dependencies:
       '@mapbox/vector-tile': 3.0.0
       '@maplibre/maplibre-gl-style-spec': 26.4.4
-      '@tileflow/core': 0.1.0-alpha.65
+      '@tileflow/core': 0.1.0-alpha.69
       chokidar: 6.0.0
       fontkit: 3.0.0
       jiti: 2.7.0
@@ -2020,33 +2020,33 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@tileflow/dom@0.1.0-alpha.11(maplibre-gl@6.16.0)':
+  '@tileflow/dom@0.1.0-alpha.14(maplibre-gl@6.16.0)':
     dependencies:
-      '@tileflow/core': 0.1.0-alpha.65
+      '@tileflow/core': 0.1.0-alpha.69
       maplibre-gl: 6.16.0
 
-  '@tileflow/maps@0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)':
+  '@tileflow/maps@0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)':
     dependencies:
-      '@tileflow/core': 0.1.0-alpha.65
+      '@tileflow/core': 0.1.0-alpha.69
 
-  '@tileflow/next@0.1.0-alpha.35(@types/node@25.9.3)(next@16.4.6(@types/node@25.9.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))':
+  '@tileflow/next@0.1.0-alpha.40(@types/node@25.9.3)(next@16.4.6(@types/node@25.9.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))':
     dependencies:
-      '@tileflow/dev': 0.1.0-alpha.57(@types/node@25.9.3)
+      '@tileflow/dev': 0.1.0-alpha.62(@types/node@25.9.3)
       next: 16.4.6(@types/node@25.9.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@tileflow/react@0.1.0-alpha.50(maplibre-gl@6.16.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@tileflow/react@0.1.0-alpha.53(maplibre-gl@6.16.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
-      '@tileflow/core': 0.1.0-alpha.65
-      '@tileflow/dom': 0.1.0-alpha.11(maplibre-gl@6.16.0)
+      '@tileflow/core': 0.1.0-alpha.69
+      '@tileflow/dom': 0.1.0-alpha.14(maplibre-gl@6.16.0)
       maplibre-gl: 6.16.0
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
 
-  '@tileflow/vite@0.1.0-alpha.36(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))':
+  '@tileflow/vite@0.1.0-alpha.41(@types/node@25.9.3)(vite@8.0.16(@types/node@25.9.3)(jiti@2.7.0))':
     dependencies:
-      '@tileflow/dev': 0.1.0-alpha.57(@types/node@25.9.3)
+      '@tileflow/dev': 0.1.0-alpha.62(@types/node@25.9.3)
       vite: 8.0.16(@types/node@25.9.3)(jiti@2.7.0)
     transitivePeerDependencies:
       - '@types/node'
@@ -2750,15 +2750,15 @@ snapshots:
 
   three@0.187.0: {}
 
-  tileflow@0.1.0-alpha.38(@types/node@25.9.3):
+  tileflow@0.1.0-alpha.43(@types/node@25.9.3):
     dependencies:
       '@hono/node-server': 2.1.6(hono@4.13.23)
-      '@tileflow/capture': 0.1.0-alpha.51(@types/node@25.9.3)
+      '@tileflow/capture': 0.1.0-alpha.56(@types/node@25.9.3)
       '@tileflow/coordinates': 0.1.0-alpha.6
       '@tileflow/coordinates-runtime': 0.1.0-alpha.9
-      '@tileflow/core': 0.1.0-alpha.65
-      '@tileflow/dev': 0.1.0-alpha.57(@types/node@25.9.3)
-      '@tileflow/maps': 0.1.0-alpha.34(@tileflow/core@0.1.0-alpha.65)
+      '@tileflow/core': 0.1.0-alpha.69
+      '@tileflow/dev': 0.1.0-alpha.62(@types/node@25.9.3)
+      '@tileflow/maps': 0.1.0-alpha.37(@tileflow/core@0.1.0-alpha.69)
       commander: 15.0.0
       fflate: 0.8.3
       hono: 4.13.23
