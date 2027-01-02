@@ -11,17 +11,17 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@tileflow/core": "0.1.0-alpha.65",
-    "@tileflow/dom": "0.1.0-alpha.11",
-    "@tileflow/maps": "0.1.0-alpha.34",
+    "@tileflow/core": "0.1.0-alpha.71",
+    "@tileflow/dom": "0.1.0-alpha.16",
+    "@tileflow/maps": "0.1.0-alpha.39",
     "gtfs-realtime-bindings": "3.0.0",
     "maplibre-gl": "6.16.0",
     "mqtt": "5.16.1",
     "three": "0.180.0"
   },
   "devDependencies": {
-    "@tileflow/vite": "0.1.0-alpha.36",
-    "tileflow": "0.1.0-alpha.38",
+    "@tileflow/vite": "0.1.0-alpha.43",
+    "tileflow": "0.1.0-alpha.45",
     "vite": "8.0.16"
   }
 }
